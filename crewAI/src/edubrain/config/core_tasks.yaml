@@ -1,0 +1,91 @@
+# 知擎EduBrain智能诊断系统 - 核心三智能体任务配置
+
+# 数据增强智能体任务
+data_enhancement_task:
+  description: >
+    对学生认知数据进行智能化增强和预处理：
+    
+    输入数据：
+    - 学生ID: {student_id}
+    - 题目ID: {problem_id}
+    - 答题结果: {is_correct}
+    
+    任务要求：
+    1. 使用get_student_cognitive_embedding工具计算学生认知向量
+    2. 使用get_problem_embedding工具计算题目特征向量
+    3. 使用search_skill_by_name工具查询相关技能信息
+    4. 对数据进行质量检查和异常值处理
+    5. 生成增强后的认知特征表示
+    6. 准备标准化的诊断输入数据
+    
+    重点：确保embedding向量的完整性和准确性。
+  expected_output: >
+    包含完整embedding向量的数据增强结果，格式为JSON：
+    - student_embedding: 学生认知向量（768维）
+    - problem_embedding: 题目特征向量（768维）
+    - skill_mappings: 技能映射信息
+    - enhanced_features: 增强特征
+    - data_quality_report: 数据质量报告
+  agent: data_enhancement_agent
+
+# 认知诊断智能体任务
+cognitive_diagnosis_task:
+  description: >
+    使用ORCDF模型进行认知诊断分析：
+    
+    输入数据来源于数据增强阶段：
+    - 学生认知向量
+    - 题目特征向量
+    - 技能掌握信息
+    - 答题表现数据
+    
+    诊断要求：
+    1. 使用run_orcdf_diagnosis工具调用预训练的ORCDF模型
+    2. 分析学生在各技能维度的掌握水平
+    3. 计算认知状态的量化指标
+    4. 识别知识结构中的优势和薄弱环节
+    5. 评估答题表现与能力水平的一致性
+    6. 生成详细的认知诊断报告
+    
+    模型文件：../models/orcdf_diagnosis_Assist0910_seed0_new.pkl
+  expected_output: >
+    详细的认知诊断报告，包含：
+    - 整体能力评估分数
+    - 各技能维度掌握度
+    - 认知优势与缺陷分析
+    - 学习困难点识别
+    - 能力发展趋势预测
+  agent: cognitive_diagnosis_agent  
+  context: [data_enhancement_task]
+
+# 路径规划智能体任务
+path_planning_task:
+  description: >
+    基于认知诊断结果设计个性化学习路径：
+    
+    输入信息：
+    - 认知诊断结果
+    - 学生能力画像
+    - 技能掌握状况
+    - 学习目标设定
+    
+    规划要求：
+    1. 使用generate_learning_path工具生成个性化路径
+    2. 基于认知诊断结果确定学习优先级
+    3. 设计渐进式的技能提升序列
+    4. 考虑学生的学习风格和认知特点
+    5. 提供具体的学习资源推荐
+    6. 制定阶段性的评估检查点
+    7. 建立动态调整机制
+    
+    确保路径的科学性、可行性和个性化。
+  expected_output: >
+    个性化学习路径规划报告：
+    - 学习目标分解与优先级排序
+    - 阶段性学习计划（短期/中期/长期）
+    - 推荐学习资源和练习内容
+    - 认知能力提升策略
+    - 学习进度监测指标
+    - 路径调整建议与触发条件
+  agent: path_planning_agent
+  context: [cognitive_diagnosis_task]

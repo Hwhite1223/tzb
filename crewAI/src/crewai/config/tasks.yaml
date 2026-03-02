@@ -1,0 +1,76 @@
+# 知擎EduBrain智能诊断系统 - 任务配置
+
+orchestration_task:
+  description: >
+    协调并管理整个认知诊断流程。
+    学生ID: {student_id}
+    题目ID: {problem_id}  
+    题目图片路径: {image_path}
+    请按以下步骤进行诊断：
+    1. 获取学生和题目的基础信息
+    2. 分析题目附图（如果有）
+    3. 对学生的错误进行归因分析
+    4. 运行量化诊断模型
+    5. 综合所有信息形成最终诊断报告
+  expected_output: >
+    一份完整的认知诊断报告，包含：
+    - 学生基础信息摘要
+    - 题目分析结果
+    - 错误归因分析
+    - 量化诊断结果
+    - 综合诊断结论和建议
+  agent: orchestrator_agent
+
+dkg_query_task:
+  description: >
+    从DKG知识图谱中查询学生和题目的相关信息。
+    需要查询的信息包括：
+    - 学生档案 (student_id: {student_id})
+    - 题目详情 (problem_id: {problem_id})
+    - 相关技能信息
+  expected_output: >
+    返回JSON格式的查询结果，包含学生档案、题目详情、技能信息等完整数据
+  agent: dkg_query_agent
+
+multimodal_analysis_task:
+  description: >
+    分析题目中的图像内容。
+    图像路径: {image_path}
+    题目文本: {problem_text}
+    请分两个阶段进行：
+    1. 客观描述图像内容
+    2. 结合题目文本进行深度分析，识别涉及的知识技能点
+  expected_output: >
+    返回图像分析结果，包含：
+    - 图像客观描述
+    - 识别的知识技能点
+    - 图像在解题中的作用分析
+  agent: multimodal_agent
+
+attribution_analysis_task:
+  description: >
+    基于收集到的数据，分析学生的错误根源和认知特质。
+    分析维度包括：
+    - 知识掌握情况分析
+    - 认知模式识别
+    - 错误类型归类
+    - 学习薄弱环节定位
+  expected_output: >
+    深度归因分析报告，包含：
+    - 错误根源分析
+    - 认知特质描述
+    - 知识薄弱环节
+    - 改进建议
+  agent: attribution_agent
+
+cognitive_diagnosis_task:
+  description: >
+    运行神经认知诊断模型，生成量化诊断结果。
+    使用前面收集的所有信息构建增强embedding向量，
+    调用NCD模型进行计算。
+  expected_output: >
+    量化诊断结果，包含：
+    - 知识掌握度向量
+    - 置信度评分
+    - 模型诊断详情
+  agent: diagnosis_agent

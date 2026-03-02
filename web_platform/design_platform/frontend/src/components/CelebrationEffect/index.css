@@ -1,0 +1,193 @@
+.celebration-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.celebration-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.celebration-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #fff;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  animation: celebrationTextAppear 1s ease-out;
+}
+
+.celebration-text h2 {
+  font-size: 3rem;
+  margin: 0 0 1rem 0;
+  font-weight: bold;
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.celebration-text p {
+  font-size: 1.2rem;
+  margin: 0;
+  color: #333;
+  font-weight: 500;
+}
+
+/* Confetti Animation */
+.confetti-particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-100vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* Fireworks Animation */
+.fireworks-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.firework {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+}
+
+.firework-1 {
+  top: 20%;
+  left: 20%;
+  animation: fireworkExplode 2s ease-out;
+}
+
+.firework-2 {
+  top: 30%;
+  right: 20%;
+  animation: fireworkExplode 2s ease-out 0.5s;
+}
+
+.firework-3 {
+  top: 40%;
+  left: 50%;
+  animation: fireworkExplode 2s ease-out 1s;
+}
+
+.firework-spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, #fff 0%, #ff6b6b 50%, transparent 100%);
+  border-radius: 50%;
+}
+
+.firework-spark:nth-child(1) { transform: rotate(0deg); }
+.firework-spark:nth-child(2) { transform: rotate(30deg); }
+.firework-spark:nth-child(3) { transform: rotate(60deg); }
+.firework-spark:nth-child(4) { transform: rotate(90deg); }
+.firework-spark:nth-child(5) { transform: rotate(120deg); }
+.firework-spark:nth-child(6) { transform: rotate(150deg); }
+.firework-spark:nth-child(7) { transform: rotate(180deg); }
+.firework-spark:nth-child(8) { transform: rotate(210deg); }
+.firework-spark:nth-child(9) { transform: rotate(240deg); }
+.firework-spark:nth-child(10) { transform: rotate(270deg); }
+.firework-spark:nth-child(11) { transform: rotate(300deg); }
+.firework-spark:nth-child(12) { transform: rotate(330deg); }
+
+@keyframes fireworkExplode {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.firework-spark {
+  animation: sparkFly 2s ease-out forwards;
+}
+
+@keyframes sparkFly {
+  0% {
+    transform: translateX(0) translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100px) translateY(100px) scale(0);
+    opacity: 0;
+  }
+}
+
+/* Sparkles Animation */
+.sparkle {
+  position: absolute;
+  font-size: 1.5rem;
+  animation: sparkleFloat 3s ease-in-out forwards;
+}
+
+@keyframes sparkleFloat {
+  0% {
+    transform: translateY(0) scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    transform: translateY(-20px) scale(1) rotate(180deg);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(-40px) scale(1) rotate(360deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-60px) scale(0) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+@keyframes celebrationTextAppear {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .celebration-text h2 {
+    font-size: 2rem;
+  }
+  
+  .celebration-text p {
+    font-size: 1rem;
+  }
+}
